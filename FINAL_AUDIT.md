@@ -103,7 +103,7 @@ Skill validation passed.
 These are not blockers, but still worth noting:
 
 1. Some maturity criteria still require human judgment, especially whether a document is truly “skeletal” or practically useful. The rubric reduces subjectivity, but does not eliminate it entirely.
-2. The repository now has local git metadata for validation and hook execution, but no commit history or release tagging workflow has been exercised in this environment.
+2. Git push and tag publication have been completed, but GitHub repository metadata management via REST API was not completed in this environment because the available token could push git refs but could not update repository settings or create releases through the API.
 
 ## Auditor Recommendation
 

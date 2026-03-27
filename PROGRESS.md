@@ -33,6 +33,20 @@
   - 本地 pre-commit 全量检查已通过
   - 仓库从“可声明有门禁”提升为“本机实际跑通过门禁”
 
+## 2026-03-27: 完成 Git 初始化、首个 commit、tag 与 GitHub 推送
+
+- **Task**: 将本地整理后的仓库变成真正可发布的 Git 仓库，并推送到 GitHub
+- **Changes**:
+  - 初始化本地 git 仓库
+  - 创建首个提交：`2a73baf chore: establish ArcheOps mature skill baseline`
+  - 创建首版 tag：`v0.1.0`
+  - 配置远程仓库并推送 `main` 与 `v0.1.0`
+- **Outcome**:
+  - `kaijingfan/ArcheOps` 已在 GitHub 上具备可访问的 `main` 分支和 `v0.1.0` tag
+  - 本地 `main` 已正确跟踪 `origin/main`
+- **Notes**:
+  - 当前 token 可用于 git push，但不足以通过 GitHub API 更新仓库 metadata 或创建 release
+
 ## 2026-03-17: 完善 sop-build-service skill — 基于 InfoAgent 重构经验
 
 - **Task**: 完善 build service skill

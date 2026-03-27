@@ -83,12 +83,13 @@ python3 scripts/validate_skills.py
 ## 当前非阻塞说明
 
 - `pre-commit` 已在当前环境安装，并已成功跑通一次 `pre-commit run --all-files`
-- 当前目录已有本地 git 元数据，但还没有正式 commit/tag 发布流程验证
+- 本地已经完成首个 commit、`v0.1.0` tag 和 GitHub 推送
+- 当前 token 可用于 git push，但不足以通过 GitHub REST API 更新仓库 description/topics 或创建 GitHub Release
 
 ## 建议的下一步
 
 如果要继续推进，最值得做的是：
 
-1. 放进正式 git 仓库并形成版本发布节奏
+1. 在 GitHub 网页上补仓库 description、topics 和 `v0.1.0` release
 2. 后续每次 skill 升级都走 `MATURITY_RUBRIC.md` + `validate_skills.py`
-3. 如果对外分享，优先引用 `RELEASE_NOTES.md` 和 `FINAL_AUDIT.md`
+3. 如果对外分享，优先引用 `RELEASE_NOTES.md`、`FINAL_AUDIT.md` 和本文件
