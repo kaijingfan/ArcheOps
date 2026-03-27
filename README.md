@@ -1,123 +1,163 @@
 # ArcheOps
 
-组织级 Web 服务工程化 SOP，以 AI skill 形式交付。
+Production-oriented AI skills for auditing and building web service engineering baselines.
 
-> 仓库定位：这是一个 **skill / 文档资产仓库**，不是可运行的 Web 服务。
+> Repository type: this is a **skill/documentation asset repository**, not a runnable web service.
 
-## 这是什么
+## Why ArcheOps
 
-一组结构化的 AI skills，用于审计和指导生产级 Web 服务的工程化建设。每个 skill 支持两种模式：
+ArcheOps packages practical engineering SOPs as reusable AI skills. It is built for teams that can already ship something that works, but want clearer standards for making services safer, more testable, easier to operate, and easier to hand off.
 
-- **audit**：对已有服务进行结构化审计，输出分优先级的发现和修复建议
-- **build tips**：给出可落地的建设指南，包含代码示例和实战案例
+Each skill supports two working modes:
 
-## 安装与验证
+- `audit`: inspect an existing project and return prioritized findings
+- `build tips`: provide a concrete implementation path, with patterns and examples
 
-安装到 Codex：
+## What You Get
+
+- engineering baseline guidance for production-oriented web services
+- structured checklists with `P0 / P1 / P2` prioritization
+- scenario-specific modules for conditional concerns such as monitoring, deployment, and docs
+- real examples grounded in actual project refactoring patterns
+- installable local skills plus repository-level validation tooling
+
+## Skill Suite
+
+| Skill | Focus | Status |
+|------|-------|--------|
+| `sop-build` | service design, configuration, APIs, persistence, error handling, operational readiness | `mature` |
+| `sop-test` | test strategy, fixtures, mocks, CI gates, integration and E2E quality | `mature` |
+| `sop-monitor` | logs, metrics, traces, alerts, dashboards, SLO thinking, incident readiness | `mature` |
+| `sop-deploy` | CI/CD, rollout safety, migrations, ingress, shared storage, release workflows | `mature` |
+| `sop-docs` | README quality, onboarding, architecture docs, runbooks, collaboration docs | `mature` |
+
+## Quick Start
+
+Install all skills into Codex:
 
 ```bash
 python3 scripts/install_local_skills.py
 ```
 
-安装指定 skills：
+Install specific skills only:
 
 ```bash
 python3 scripts/install_local_skills.py sop-build sop-test
 ```
 
-校验仓库交付完整性：
+Validate repository integrity:
 
 ```bash
 python3 scripts/validate_skills.py
 ```
 
-建议本地同时启用 pre-commit：
+Enable local commit gates:
 
 ```bash
 pre-commit install
 pre-commit run --all-files
 ```
 
-详细说明见 [INSTALL.md](./INSTALL.md)。
-
-成熟度判定标准见 [MATURITY_RUBRIC.md](./MATURITY_RUBRIC.md)。
-
-本轮整理摘要见 [RELEASE_NOTES.md](./RELEASE_NOTES.md)。
-
-最终审计结论见 [FINAL_AUDIT.md](./FINAL_AUDIT.md)。
-
-团队简明说明见 [TEAM_SUMMARY.md](./TEAM_SUMMARY.md)。
-
-## 目标用户
-
-生产经验有限的开发团队（尤其是 AI for Science 团队），帮助他们从"能跑"提升到"生产级"。
-
-## Skills
+## Repository Layout
 
 ```text
 claude/skills/
-├── sop-build/    # 服务架构与工程化建设（P0/P1/P2 分层，14 个实战示例）
-├── sop-test/     # 测试体系建设（P0/P1/P2 分层，9 个实战示例）
-├── sop-monitor/  # 监控与可观测性建设
-├── sop-deploy/   # CI/CD 与部署规范建设
-└── sop-docs/             # 项目文档规范建设
+├── sop-build/
+├── sop-test/
+├── sop-monitor/
+├── sop-deploy/
+└── sop-docs/
 ```
 
-### sop-build（已完善）
-
-覆盖：安全基础、输入校验、错误处理、代码组织、配置管理、API 设计、数据库、日志、外部依赖、运维就绪。
-
-特点：
-
-- **P0/P1/P2 分层**：上线门槛 → 工程基线 → 成熟度提升，团队知道先做什么
-- **条件触发模块**：K8s/Redis/多副本、SSE 流式通信、分布式并发控制作为独立检查项，按需启用
-- **14 个实战示例**：每个都有重构前后对比和具体代码（模块重组、多副本缓存、混合存储、配置管理、依赖抽象、日志解耦、Redis Key 管理、优雅关闭、并发安全、SSE 韧性、Protocol DI、三层存储、全局命名重构、资源隔离）
-
-### sop-test（已完善）
-
-覆盖：核心逻辑测试、认证与权限、API 错误覆盖、输入校验、Fixture 质量、Mock 边界、负面路径、CI 门禁、覆盖率。
-
-特点：
-
-- **P0/P1/P2 分层**：测试门槛 → 工程基线 → 成熟度提升
-- **条件触发模块**：SSE/流式通信测试、分布式并发测试作为独立检查项，按需启用
-- **技术栈特定**：pytest + Vitest + Playwright 的具体实践（conftest 分层、全局 Mock 收敛、E2E 环境隔离）
-- **9 个实战示例**：来自 ChatFold-MVP、InfoAgent、nanocc 三个真实项目（架构守护、状态机、并发、Fixture 分层、SSE 连接、E2E 环境隔离、监控测试、SDK Stub、DAG 执行器）
-
-### 其余 Skills（已完成成熟度收口）
-
-- `sop-monitor`：已升级为 `mature`，包含 2 个条件模块和 3 个实战示例
-- `sop-deploy`：已升级为 `mature`，包含 4 个条件模块和 2 个实战示例
-- `sop-docs`：已升级为 `mature`，包含 2 个条件模块和 3 个实战示例
-
-## 技能成熟度
-
-| Skill | Maturity | Notes |
-|------|----------|-------|
-| `sop-build` | mature | 内容完整，含条件模块和实战示例 |
-| `sop-test` | mature | 内容完整，含条件模块和实战示例 |
-| `sop-monitor` | mature | 内容完整，含条件模块与实战示例 |
-| `sop-deploy` | mature | 内容完整，含条件模块与实战示例 |
-| `sop-docs` | mature | 内容完整，含条件模块与实战示例 |
-
-`draft` / `mature` 的判定规则见 [MATURITY_RUBRIC.md](./MATURITY_RUBRIC.md)。
-
-## 每个 Skill 的目录结构
+Each skill follows the same structure:
 
 ```text
 skill-name/
-├── SKILL.md                        # Skill 定义（workflow、audit 维度、输出要求）
+├── SKILL.md
 └── references/
-    ├── audit-checklist.md          # 审计检查清单
-    ├── build-tips.md               # 建设指南
-    ├── stack-*.md                  # 技术栈特定检查（条件触发）
-    ├── conditional-*.md            # 场景特定检查（条件触发）
-    └── examples/                   # 实战示例（重构前后对比 + 代码）
+    ├── audit-checklist.md
+    ├── build-tips.md
+    ├── stack-*.md
+    ├── conditional-*.md
+    └── examples/
 ```
 
-## 设计原则
+## Highlights
 
-- **分优先级**：P0（上线门槛）→ P1（工程基线）→ P2（成熟度），不是所有东西都同等重要
-- **条件触发**：技术栈特定和场景特定的检查项单独模块化，不假设所有服务都用 K8s + Redis
-- **基于实战**：所有示例来自真实生产项目的重构经验，不是模板化建议
-- **对小团队友好**：优先给出现实可落地的建议，不过度工程化
+### `sop-build`
+
+- `P0 / P1 / P2` layering for launch blockers, baseline engineering, and maturity improvements
+- scenario modules for K8s, Redis, SSE, and concurrency-sensitive systems
+- `14` real-world examples covering refactors such as module boundaries, storage design, config hygiene, shutdown handling, and concurrency safety
+
+### `sop-test`
+
+- test baseline guidance for unit, integration, API, and E2E quality
+- practical patterns for `pytest`, `Vitest`, and `Playwright`
+- `9` real-world examples covering fixtures, SSE, state machines, concurrency, and environment isolation
+
+### `sop-monitor`
+
+- observability guidance spanning logs, metrics, traces, alerts, dashboards, and runbooks
+- conditional modules for async job systems and AI/science workloads
+- `3` examples for symptom-first alerting, queue backlog response, and GPU pipeline visibility
+
+### `sop-deploy`
+
+- deployment guidance for CI/CD flow, migration safety, ingress, cron jobs, and shared storage
+- scenario modules for rollout-sensitive infrastructure choices
+- `2` examples focused on deploy script safety and migration-aware rollout sequencing
+
+### `sop-docs`
+
+- documentation guidance for README quality, docs structure, onboarding, API docs, and cross-team collaboration
+- conditional modules for API-heavy projects and cross-team environments
+- `3` examples for markdown lint setup, README bootstrap, and slimming overloaded `CLAUDE.md`
+
+## Maturity Model
+
+| Skill | Maturity | Notes |
+|------|----------|-------|
+| `sop-build` | mature | Content-complete, with conditional modules and examples |
+| `sop-test` | mature | Content-complete, with conditional modules and examples |
+| `sop-monitor` | mature | Content-complete, with conditional modules and examples |
+| `sop-deploy` | mature | Content-complete, with conditional modules and examples |
+| `sop-docs` | mature | Content-complete, with conditional modules and examples |
+
+See [MATURITY_RUBRIC.md](./MATURITY_RUBRIC.md) for the upgrade criteria behind `draft` and `mature`.
+
+## Supporting Docs
+
+- [INSTALL.md](./INSTALL.md): installation, validation, and local workflow
+- [MATURITY_RUBRIC.md](./MATURITY_RUBRIC.md): maturity rules and promotion criteria
+- [RELEASE_NOTES.md](./RELEASE_NOTES.md): summary of the current baseline release
+- [FINAL_AUDIT.md](./FINAL_AUDIT.md): final repository audit and handoff conclusion
+- [TEAM_SUMMARY.md](./TEAM_SUMMARY.md): concise team-facing summary
+- [PROGRESS.md](./PROGRESS.md): change log for the repository hardening work
+
+## Intended Audience
+
+ArcheOps is especially useful for:
+
+- small teams moving from prototype to production
+- AI-for-science teams with limited service engineering experience
+- maintainers who need a reusable review baseline across multiple projects
+- teams that want practical guidance instead of abstract best-practice lists
+
+## Design Principles
+
+- prioritize before optimizing: `P0` first, then `P1`, then `P2`
+- keep scenario-specific rules modular instead of forcing one stack on every project
+- prefer examples from real project work over template-heavy guidance
+- make the repository easy to install, validate, review, and extend
+
+## 中文说明
+
+ArcheOps 是一套面向生产级 Web 服务工程化的 AI skill 仓库，重点帮助团队把“能跑”的项目推进到“可审计、可测试、可运维、可交付”的状态。
+
+如果你希望先看中文材料，建议阅读顺序：
+
+1. [TEAM_SUMMARY.md](./TEAM_SUMMARY.md)
+2. [INSTALL.md](./INSTALL.md)
+3. [FINAL_AUDIT.md](./FINAL_AUDIT.md)
+4. 各 skill 下的 `SKILL.md`
