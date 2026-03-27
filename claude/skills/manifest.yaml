@@ -1,0 +1,16 @@
+skills:
+  sop-build:
+    maturity: mature
+    summary: Service architecture and engineering compliance audit/build guidance.
+  sop-test:
+    maturity: mature
+    summary: Test strategy and test-system audit/build guidance.
+  sop-monitor:
+    maturity: mature
+    summary: Monitoring and observability guidance with production-oriented condition modules and worked examples.
+  sop-deploy:
+    maturity: mature
+    summary: Deployment and CI/CD guidance with production-oriented condition modules and worked examples.
+  sop-docs:
+    maturity: mature
+    summary: Documentation guidance with production-oriented condition modules and worked examples.

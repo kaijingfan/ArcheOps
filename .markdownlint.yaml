@@ -1,0 +1,27 @@
+# Markdownlint configuration for ArcheOps
+# Rules reference: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+
+default: true
+
+# Allow long lines — documentation prose and tables often exceed 80 chars
+MD013: false
+
+# Allow multiple top-level headings — SKILL.md files use H1 for section titles
+MD025: false
+
+# Allow inline HTML — occasionally useful in documentation
+MD033: false
+
+# Allow duplicate headings in different sections (e.g., multiple "P0" headings)
+MD024:
+  siblings_only: true
+
+# Allow trailing punctuation in headings (Chinese punctuation common in this repo)
+MD026: false
+
+# Allow ordered lists with actual numbers (1. 2. 3.) not just (1. 1. 1.)
+MD029:
+  style: ordered
+
+# Allow compact table style (no space padding required around pipes)
+MD060: false

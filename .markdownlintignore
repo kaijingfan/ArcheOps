@@ -1,0 +1,4 @@
+.ws/
+local-workspace/
+testdata/
+node_modules/
